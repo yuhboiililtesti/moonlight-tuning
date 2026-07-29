@@ -1,0 +1,1 @@
+alias vm-moon="qdbus6 org.kde.KWin /Compositor suspend; SDL_VIDEO_FULLSCREEN_HEAD=1 FORCE_VAAPI=1 moonlight stream 10.0.0.200 Desktop --resolution 1920x1080 --fps 120 --bitrate 150000 --video-codec H.264 --no-vsync --frame-pacing --display-mode fullscreen --quit-after --capture-system-keys fullscreen --no-absolute-mouse; qdbus6 org.kde.KWin /Compositor resume"
