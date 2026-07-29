@@ -1,30 +1,42 @@
-# Moonlight + Sunshine Tuning
+# moonlight-tuning
 
-Optimized streaming config for 1080p120 low-latency gaming.
+My Moonlight + Sunshine config — 120fps, H.264, 150Mbps, ~5ms latency. Took a lot of trial and error to get the mouse working in FPS games on Linux.
 
-## vm-moon alias
+## The alias
+```fish
+alias vm-moon="qdbus6 org.kde.KWin /Compositor suspend; \
+  SDL_VIDEO_FULLSCREEN_HEAD=1 FORCE_VAAPI=1 \
+  moonlight stream 10.0.0.200 Desktop \
+  --resolution 1920x1080 --fps 120 --bitrate 150000 \
+  --video-codec H.264 --no-vsync --frame-pacing \
+  --display-mode fullscreen --quit-after \
+  --capture-system-keys fullscreen --no-absolute-mouse; \
+  qdbus6 org.kde.KWin /Compositor resume"
 ```
-qdbus6 compositor suspend → Moonlight → compositor resume
-120fps, H.264, 150Mbps, frame pacing ON, VSync OFF
-SDL on Acer 240Hz primary display
-FORCE_VAAPI=1 (NVIDIA X11 fix)
---no-absolute-mouse (FPS mouse fix)
---capture-system-keys fullscreen (Windows key → VM)
-```
+
+## Why each flag
+| Flag | Why |
+|------|-----|
+| `qdbus6 suspend` | KWin compositor adds a frame of latency. Kill it during stream. |
+| `FORCE_VAAPI=1` | Moonlight on NVIDIA+X11 crashes without this. Stupid bug. |
+| `--no-absolute-mouse` | Absolute mode = camera spins 180° in FPS. Relative mode fixes it. |
+| `--capture-system-keys` | Windows key goes to the VM, not my desktop. |
+| `H.264 @ 150Mbps` | HEVC has worse motion handling at high FPS. H.264 just works. |
+| `--no-vsync --frame-pacing` | Vsync off for latency, frame pacing on for smoothness. |
 
 ## Sunshine config (Windows VM)
 ```
-bitrate = 150000    nv_preset = p1    nv_tune = ull
-rate_control = cbr   fps = 120        fec_percentage = 0
-encoder = nvenc      min_threads = 4  gamepad = x360
+encoder = nvenc
+nv_preset = p1          # p1 = best speed/quality balance
+nv_tune = ull            # ultra low latency
+rate_control = cbr       # constant bitrate, no spikes
+fps = 120
+bitrate = 150000
+fec_percentage = 0       # forward error correction off (adds latency)
+min_threads = 4          # keep NVENC fed
 ```
 
-## Performance
-- 101fps stable, 5ms host latency, 0% frame drops
-- KDE compositor OFF during stream
-- RTX 3080 hardware decode (VAAPI NVDEC)
-
-## Related Repos
-- [gaming-vm-golden](https://github.com/yuhboiililtesti/gaming-vm-golden) — KVM GPU passthrough VM config
-- [bulletproof-pipeline](https://github.com/yuhboiililtesti/bulletproof-pipeline) — Self-healing automation stack
-- [homelab-docs](https://github.com/yuhboiililtesti/homelab-docs) — Full documentation
+## Hardware
+- Client: CachyOS, RTX 3080, 240Hz Acer
+- Server: Ubuntu 24.04, GTX 1660 SUPER (passthrough VM)
+- Result: 101fps stable, 5ms host latency, 0% frame drops
