@@ -23,3 +23,8 @@ encoder = nvenc      min_threads = 4  gamepad = x360
 - 101fps stable, 5ms host latency, 0% frame drops
 - KDE compositor OFF during stream
 - RTX 3080 hardware decode (VAAPI NVDEC)
+
+## Related Repos
+- [gaming-vm-golden](https://github.com/yuhboiililtesti/gaming-vm-golden) — KVM GPU passthrough VM config
+- [bulletproof-pipeline](https://github.com/yuhboiililtesti/bulletproof-pipeline) — Self-healing automation stack
+- [homelab-docs](https://github.com/yuhboiililtesti/homelab-docs) — Full documentation
