@@ -38,5 +38,5 @@ min_threads = 4          # keep NVENC fed
 
 ## Hardware
 - Client: CachyOS, RTX 3080, 240Hz Acer
-- Server: Ubuntu 24.04, GTX 1660 SUPER (passthrough VM)
+- Server: Ubuntu 24.04, (AMD Ryzen 7 5800 (16), 32gb 3200Mhz) GTX 1660 SUPER (passthrough VM)
 - Result: 101fps stable, 5ms host latency, 0% frame drops
